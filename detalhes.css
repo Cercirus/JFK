@@ -1,0 +1,142 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #d3d3d3;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    width: 100%;
+    background-color: #111;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 20px;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    width: 90%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+.imagem-principal {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+.imagem-principal img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+#img1:checked~.imagem-principal img:nth-child(1) {
+    opacity: 1;
+}
+
+#img2:checked~.imagem-principal img:nth-child(2) {
+    opacity: 1;
+}
+
+#img3:checked~.imagem-principal img:nth-child(3) {
+    opacity: 1;
+}
+
+.miniaturas {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.miniaturas img {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.miniaturas img:hover {
+    opacity: 0.7;
+}
+
+.info h2 {
+    margin-top: 0;
+}
+
+.preco {
+    font-size: 24px;
+    font-weight: bold;
+    color: #8b0000;
+}
+
+.descricao {
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.comprar {
+    padding: 12px 20px;
+    background-color: #8b0000;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.comprar:hover {
+    background-color: #5a0000;
+}
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .imagem-principal {
+        height: 280px;
+    }
+
+    .miniaturas img {
+        width: 80px;
+        height: 60px;
+    }
+}
+
+footer {
+    width: 100%;
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto;
+}
